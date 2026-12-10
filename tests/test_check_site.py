@@ -45,9 +45,9 @@ class CheckSiteTests(unittest.TestCase):
         self.assertEqual(parser.card_count, 6)
         self.assertEqual(parser.headings, [
             "FlowOps",
-            "Garbage Route Optimizer",
-            "IT Help Desk & Asset Management System",
             "PoPify",
+            "IT Help Desk & Asset Management System",
+            "Garbage Route Optimizer",
             "Philippine SMS Spam Detector",
             "Investagrams QA Regression Suite",
         ])

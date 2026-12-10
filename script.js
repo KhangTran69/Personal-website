@@ -10,7 +10,9 @@
   // Gate scroll-reveal styles to JS-enabled browsers (see .js .reveal in CSS).
   document.documentElement.classList.add("js");
 
-  var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   /* ---------- Typing effect ---------- */
   // Static fallback text already lives in the HTML (#typed), so the page
@@ -24,14 +26,14 @@
       strings: [
         "Aspiring Application Developer",
         "Quality Assurance Enthusiast",
-        "Full-Stack Java Developer"
+        "Full-Stack Java Developer",
       ],
       typeSpeed: 45,
       backSpeed: 28,
       backDelay: 2000,
       startDelay: 600,
       loop: true,
-      smartBackspace: false
+      smartBackspace: false,
     });
   }
 
@@ -58,8 +60,14 @@
   /* ---------- Reveal on scroll ---------- */
   function initReveal() {
     var items = document.querySelectorAll(".reveal");
-    if (!items.length || prefersReducedMotion || !("IntersectionObserver" in window)) {
-      items.forEach(function (el) { el.classList.add("is-visible"); });
+    if (
+      !items.length ||
+      prefersReducedMotion ||
+      !("IntersectionObserver" in window)
+    ) {
+      items.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
       return;
     }
 
@@ -72,15 +80,19 @@
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
 
-    items.forEach(function (el) { observer.observe(el); });
+    items.forEach(function (el) {
+      observer.observe(el);
+    });
   }
 
   /* ---------- Scrollspy (active nav link) ---------- */
   function initScrollspy() {
-    var links = Array.prototype.slice.call(document.querySelectorAll(".site-nav a[href^='#']"));
+    var links = Array.prototype.slice.call(
+      document.querySelectorAll(".site-nav a[href^='#']"),
+    );
     if (!links.length || !("IntersectionObserver" in window)) return;
 
     var map = {};
@@ -95,18 +107,22 @@
           var link = map[entry.target.id];
           if (!link) return;
           if (entry.isIntersecting) {
-            links.forEach(function (l) { l.classList.remove("is-active"); });
+            links.forEach(function (l) {
+              l.classList.remove("is-active");
+            });
             link.classList.add("is-active");
           }
         });
       },
-      { rootMargin: "-40% 0px -55% 0px" }
+      { rootMargin: "-40% 0px -55% 0px" },
     );
 
-    ["about", "projects", "skills", "experience", "contact"].forEach(function (id) {
-      var section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
+    ["about", "projects", "skills", "experience", "contact"].forEach(
+      function (id) {
+        var section = document.getElementById(id);
+        if (section) observer.observe(section);
+      },
+    );
   }
 
   /* ---------- Footer year ---------- */
