@@ -23,7 +23,7 @@ images/       # portrait, favicon.svg, projects/*.svg preview cards
 
 | Behavior | Read first | Verification evidence and limits |
 |----------|------------|----------------------------------|
-| Mobile navigation opens, updates `aria-expanded`, and closes after a link is chosen | [`index.html` nav controls](index.html#L24-L34), [`initNav`](script.js#L38-L56), [responsive nav styles](style.css#L650-L668) | `node --check script.js` checks syntax only. No automated test exercises menu interaction or assistive-technology output. |
+| Mobile navigation opens, updates `aria-expanded`, and closes after a link is chosen | [`index.html` nav controls](index.html#L24-L34), [`initNav`](script.js#L38-L56), [responsive nav styles](style.css#L650-L668) | [The Chromium check](scripts/check_browser.py) opens the menu by keyboard, follows the Projects link, and verifies the PDF download. Assistive-technology output needs a manual check. |
 | Active section highlighting and reveal-on-scroll | [`initScrollspy` and `initReveal`](script.js#L58-L110), [active-link and reveal styles](style.css#L97-L106) and [motion styles](style.css#L634-L695) | `node --check script.js` checks syntax only. Static checks do not verify observer behavior, animation, or reduced-motion rendering. |
 | Local section links and bundled assets | [`index.html`](index.html), [`check_site.py`](scripts/check_site.py), [`test_check_site.py`](tests/test_check_site.py) | CI runs `python scripts/check_site.py` and `python -m unittest discover -s tests -v`. These cover local paths and in-page anchors, not external destinations or visual layout. |
 | Typing fallback and current footer year | [`#typed`](index.html#L44), [`#year`](index.html#L254), [`initTyped`](script.js#L15-L36), and [`initYear`](script.js#L112-L116) | `node --check script.js` checks syntax only; dynamic rendering is not covered by automated tests. |
@@ -33,8 +33,15 @@ For changes to interactive behavior, inspect the linked HTML, JavaScript, and CS
 ## Run locally
 
 Run `python3 scripts/check_site.py` to verify local assets and section links,
-and `node --check script.js` to check JavaScript syntax. CI runs both checks
-on pushes and pull requests. External links and visual behavior are not checked.
+and `node --check script.js` to check JavaScript syntax. CI also checks the
+mobile menu, featured project link destinations, and résumé download in Chromium.
+The browser test uses a local server and checks external link URLs without visiting them.
+
+```bash
+python3 -m pip install playwright==1.60.0
+python3 -m playwright install chromium
+python3 scripts/check_browser.py
+```
 
 ```bash
 python3 -m http.server 8123
@@ -52,9 +59,12 @@ commits here do not publish updates to the current live URL. Aligning the Pages
 deployment with this canonical repository requires a separate reviewed
 release change.
 
-If Pages is enabled here as a separate project site, its expected URL is
-https://khangtran69.github.io/Personal-website/; that would not update the
-current live URL.
+The manual Pages workflow can publish the canonical `main` branch at
+https://khangtran69.github.io/Personal-website/ once this repository uses
+GitHub Actions as its Pages source. It packages the site files, checks the
+package, and publishes only when explicitly run from `main`. Check the new URL
+on mobile and confirm the résumé and project links before changing any public
+portfolio links. The previous URL is managed by the other repository.
 
 ## Editing notes
 

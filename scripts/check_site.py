@@ -40,7 +40,11 @@ def check_site(root: Path) -> tuple[list[str], int]:
 
 
 def main() -> None:
-    errors, count = check_site(ROOT)
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser(description="Check a portfolio directory's local links and assets.")
+    parser.add_argument("root", nargs="?", type=Path, default=ROOT)
+    errors, count = check_site(parser.parse_args().root)
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"Checked {count} links and assets")
